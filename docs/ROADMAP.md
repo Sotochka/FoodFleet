@@ -47,9 +47,20 @@ A food-delivery backend built as a deliberate curriculum. Twelve phases, each on
 
 ## Phase 1 — Strategic design: contexts & language
 
-**~1 week**
+**~1 week (can compress to an afternoon — see "Right-sizing" below)**
 
 **Goal.** Decide where the boundaries go *before* writing the code that will have to live inside them. This is the cheapest week in the entire roadmap and it determines the value of the next eleven phases.
+
+**Why this phase exists, concretely.** Phase 2 answers "how do I structure code well." Phase 1 answers a different, earlier question: "what are the *things* my code should be structured around." Skip it and you'll naturally build one shared `Order` type used by placing an order, kitchen prep, delivery, and billing — but those four consumers don't actually agree on what an order *is*. The kitchen cares about items and prep time, delivery cares about address and courier assignment, billing cares about money and tax. Model it as one shared entity and every change risks breaking three unrelated things — a God-object failure that no amount of clean layering inside Phase 2 can fix, because the mistake was deciding there's one `Order` in the first place, not how that `Order` is coded.
+
+Concretely, what this phase buys you:
+- It tells you where module boundaries go — the exact folder structure Phase 2 asks you to build (`modules/orders`, `modules/delivery`, etc.). Without it you're guessing at boundaries mid-implementation, and guesses made while writing code are sticky because nobody wants to redo working code.
+- It's the reason `identity`/`notifications` get a thin service while `orders`/`delivery` get full DDD (the roadmap's "judgment call" in the intro) — that classification only makes sense once you've named your subdomains and reasoned about which are core to the business vs. generic plumbing.
+- It's what Phase 9 (service extraction) uses to decide extraction order later.
+
+Of everything in this roadmap, DDD strategic design (bounded contexts, ubiquitous language, context mapping) is arguably the most transferable skill outside this project — it's the part senior engineers get paid to do well, and it's underexposed relative to tactical patterns (aggregates, repositories), which tutorials cover to death.
+
+**Right-sizing.** The formal `docs/context-map.md` deliverable below is the full version. If the goal is learning architecture rather than shipping a durable reference doc, compress this to an afternoon: sketch the 6 modules, write one sentence of ubiquitous-language conflict per pair that touches (e.g. "order" means something different to `orders` vs `delivery` vs `payments`), and classify each module core/supporting/generic. That's enough to inform Phase 2's structure without turning it into a documentation exercise — treat it as revisable, not a spec to get perfectly right up front.
 
 **You build.** Documentation, not code. A context map, a ubiquitous language glossary, and a subdomain classification that tells you how much architecture each module deserves.
 
